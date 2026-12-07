@@ -1,0 +1,6 @@
+col,type,note,group
+taxonomy_id,R232_ID,,
+S1,sample,,Control
+S2,sample,,Control
+S3,sample,,Treat
+S4,sample,,Treat

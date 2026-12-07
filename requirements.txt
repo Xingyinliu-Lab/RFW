@@ -1,0 +1,5 @@
+numpy>=1.21
+pandas>=1.5
+scipy>=1.8
+# Optional: for --contri_format parquet
+# pyarrow>=10.0
