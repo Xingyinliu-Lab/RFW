@@ -1,5 +1,11 @@
-# RFW
- Reference based functional profile inference on WMS
+# RFW v1 (Archived)
+Reference based functional profile inference on WMS
+
+> [!NOTE]
+> **This directory archives the legacy RFW v1 release (GTDB R207 / eggNOG v5)** preserved for reproducibility of the original *Cell Reports Methods* (2024) publication ([doi:10.1016/j.crmeth.2024.100932](https://doi.org/10.1016/j.crmeth.2024.100932)).
+>
+> **For all new analyses, please use RFW v2 (GTDB R232 / eggNOG v7)** at the repository root ([`../README.md`](../README.md)) together with the updated reference database on [Figshare (doi:10.6084/m9.figshare.35239384)](https://doi.org/10.6084/m9.figshare.35239384).
+> Legacy modules (`FA` copy-number mode, `DFSCA_BC.py`, `get_fun_contri.py`, `get_taxon_fun.py`, and `taxoniq` matching) are no longer maintained in v2.
 
 
 ## Installation recommendations
