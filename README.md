@@ -58,7 +58,15 @@ Taxonomy mapping is decoupled from `RFW.py` into standalone, importable bridge m
 | **`R232_ID`** (alias `GTDB_ANNO`) | GTDB-Tk R232, Sylph, Kraken2-GTDB-R232 | Exact lookup against `r232_id_index` (full R232 lineage, `s__`, `g__`, `gtdb_accession`, `refseq_id`, `node_id`, or `pas_node_id`). |
 | **`R207_ID` / `R220_ID` / `R226_ID`** | MetaPhlAn 4 (`sgb_to_gtdb_profile.py`) or historical GTDB cohorts | Explicit strict-majority crosswalk to GTDB R232 via `gtdb_version_bridge.py` (417,099 precomputed entries). |
 
-> **Note for MetaPhlAn users**: Convert SGB profiles to GTDB profiles first (e.g., via `sgb_to_gtdb_profile.py`), then pass the matching GTDB release (`R207_ID`, `R220_ID`, `R226_ID`, or `R232_ID`).
+> **Note for Kraken2 / Bracken users (`NCBI_ID`)**:
+> RFW v2 directly supports Kraken2 / Bracken (and Centrifuge) abundance tables indexed by **NCBI TaxID** (`--taxonomy_id_type NCBI_ID`). No pre-conversion is needed: `taxonomy_bridge.py` automatically maps NCBI TaxIDs to GTDB R232 via the frozen assembly-intersection majority bridge (handling `merged.dmp` redirects and `nodes.dmp` ancestor fallback for higher-rank/unmapped TaxIDs). Use Bracken species-level outputs (or mutually exclusive leaf-level counts) rather than cumulative Kraken2 clade-summed counts.
+
+> **Note for MetaPhlAn 4 users (`sgb_to_gtdb_profile.py`)**:
+> RFW v2 supports MetaPhlAn 4 profiles via MetaPhlAn's built-in `sgb_to_gtdb_profile.py` utility:
+> ```bash
+> sgb_to_gtdb_profile.py -i metaphlan_profile.tsv -d <mpa_db_index> -o gtdb_profile.tsv
+> ```
+> Because `sgb_to_gtdb_profile.py` outputs cumulative abundances across all ranks (`d__` through `s__`), filter the converted table to **species-level (`s__`) rows** (mutually exclusive abundances) and pass the corresponding GTDB release flag to `RFW.py` (e.g., `--taxonomy_id_type R207_ID` for `mpa_vOct22`, `R220_ID` for `mpa_vJun23`, or `R226_ID` / `R232_ID` for newer releases). RFW v2 will automatically bridge legacy GTDB releases to GTDB R232.
 
 ---
 
