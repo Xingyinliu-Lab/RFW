@@ -212,7 +212,7 @@ RFW v2 intentionally narrows its scope to do one thing cleanly and rigorously: *
 
 ### Features Removed from v1 (and Why)
 - **Gene Copy-Number Mode (`FA`)**: Removed because copy numbers are heavily confounded by paralog expansion and gene-family size, blurring biological units. RFW v2 focuses exclusively on **pure FSCA**, whose value strictly represents the relative abundance of microbes encoding each function.
-- **Legacy `DFSCA_BC.py`**: Removed because shifting non-simplex FSCA profiles by a species-level compositional offset (`pdelta`) can introduce systematic false positives and does not adjust for study confounders. For downstream differential abundance testing, use dedicated confounder-aware methods (e.g., `MaAsLin2`, `LinDA`, `ANCOM-BC2`).
+- **Legacy `DFSCA_BC.py`**: Decoupled and archived under [`archive_v1/`](archive_v1/) to keep RFW v2 focused purely on reference-based functional inference (generating clean FSCA matrices), leaving downstream differential abundance or statistical modeling to the user's preferred analysis workflow.
 - **Legacy `get_fun_contri.py` & `get_taxon_fun.py`**: Discontinued in v2 (archived under [`archive_v1/`](archive_v1/)). Per-taxon weighted functional contributions are already exported directly by `RFW.py` (`taxon_contri.csv` / `.parquet`), and direct SQLite / BLOB lookup snippets for querying any taxon's functions are provided in [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
 - **`taxoniq` & Heuristic String Taxonomy Matching**: Replaced by deterministic, frozen assembly-intersection majority bridges (`taxonomy_bridge.py` and `gtdb_version_bridge.py`).
 - **Raw eggNOG `KEGG_Pathway` Assignments**: Excluded during database construction to eliminate single-enzyme pathway inflation.
